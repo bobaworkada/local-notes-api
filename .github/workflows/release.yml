@@ -1,0 +1,37 @@
+name: Bulid and Release Windows EXE
+
+on:
+    push:
+        tags:
+           - "v*"
+
+permissions:
+    contents: write
+
+jobs:
+    release:
+        runs-on: windows-latest
+
+        steps:
+          - name: Checkout repo
+            uses: actions/checkout@v4
+            
+          - name: Setup python
+            uses: actions/setup-python@v5
+            with:
+                python-version: "3.14"
+
+          - name: Run API tests
+            run: python -m unittest -v test/test_api.py
+
+          - name: Install pyinstaller
+            run: pip install pyinstaller
+
+          - name: Build Windows EXE
+            run: pyinstaller --onefile --name LocalNotesAPI app.py
+
+          - name: Publish Release
+            uses: softprops/action-gh-release@v2
+            with:
+                files: dist/LocalNotesAPI.exe
+                generate_release_notes: true

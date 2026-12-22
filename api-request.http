@@ -1,0 +1,11 @@
+# POST http://localhost:8000/notes
+# Content-Type: application/json
+
+# {
+#     "title": "My second note",
+#     "content": "Learning Github"
+# }
+
+
+
+DELETE http://localhost:8000/notes/07328372-e8bd-4ce0-9bb0-a6fc06aeafe5
