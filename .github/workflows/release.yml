@@ -22,7 +22,7 @@ jobs:
                 python-version: "3.14"
 
           - name: Run API tests
-            run: python -m unittest -v test/test_api.py
+            run: python -m unittest -v test_api.py
 
           - name: Install pyinstaller
             run: pip install pyinstaller
